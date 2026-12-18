@@ -107,7 +107,7 @@ Let's start off by creating a reusable workflow for the Node.js projects in your
 
      e2e:
        name: E2E Tests with Playwright
-       runs-on: ubuntu-latest
+       runs-on: ubuntu-24.04
        steps:
          - uses: actions/checkout@v6
          - uses: actions/setup-node@v6
@@ -120,6 +120,8 @@ Let's start off by creating a reusable workflow for the Node.js projects in your
    ```
 
    Each job checks out the repository code, sets up Node.js using the version specified in the workflow input, installs dependencies, and runs the appropriate npm script (`lint`, `test:coverage`, and `test:e2e` respectively).
+
+   The E2E job uses `ubuntu-24.04`, which Playwright 1.58.2 supports, instead of `ubuntu-latest` so that runner OS updates do not break browser installation.
 
 
 1. Commit and push the `.github/workflows/reusable-node-quality.yml` file changes to the `reusable-workflows` branch.
